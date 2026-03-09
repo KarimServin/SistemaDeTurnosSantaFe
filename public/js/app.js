@@ -88,8 +88,13 @@ class TurnoApp {
         const filtros = this.obtenerFiltros();
         const url = this.construirUrlConFiltros(filtros);
 
-        this.hacerPeticion('GET', url)
+        fetch(url, { method: 'GET', headers: { 'Content-Type': 'application/json' } })
+            .then(respuesta => {
+                if(respuesta.status === 403) return null; // Ignorar en modo público
+                return respuesta.json();
+            })
             .then(resultado => {
+                if(!resultado) return;
                 if (resultado.exito) {
                     this.mostrarTurnos(resultado.datos);
                 } else {
@@ -97,8 +102,7 @@ class TurnoApp {
                 }
             })
             .catch(error => {
-                Utilidades.mostrarMensaje('Error de conexión', 'error');
-                console.error('Error:', error);
+                // Silenciar error en vista pública
             });
     }
 
@@ -298,6 +302,30 @@ TurnoApp.descargarRecibo = function(dni, nombre, fecha, hora) {
     a.download = `Turno_${dni}_${fecha}.txt`;
     a.click();
     window.URL.revokeObjectURL(url);
+};
+
+TurnoApp.loginAdmin = function() {
+    const usuario = document.getElementById('admin-user').value;
+    const password = document.getElementById('admin-pass').value;
+
+    fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ usuario, password })
+    })
+    .then(respuesta => respuesta.json())
+    .then(resultado => {
+        if (resultado.exito) {
+            window.location.reload();
+        } else {
+            alert(resultado.mensaje || 'Datos incorrectos');
+        }
+    })
+    .catch(error => {
+        alert('Error de conexión');
+    });
 };
 
 // Funciones globales para compatibilidad con onclick

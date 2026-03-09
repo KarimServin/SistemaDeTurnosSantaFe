@@ -65,11 +65,33 @@ if (!empty($rutaReal) && file_exists($rutaReal) && is_file($rutaReal)) {
 if ($uri === '/' && $metodo === 'GET') {
     // Vista principal
     $controlador->index();
+} elseif ($uri === '/api/auth/login' && $metodo === 'POST') {
+    // Login Falso Admin
+    $datos = json_decode(file_get_contents('php://input'), true) ?: $_POST;
+    if (($datos['usuario'] ?? '') === 'admin' && ($datos['password'] ?? '') === '1234') {
+        $_SESSION['admin_logged_in'] = true;
+        echo json_encode(['exito' => true, 'mensaje' => 'Bienvenido empleado']);
+    } else {
+        http_response_code(401);
+        echo json_encode(['exito' => false, 'mensaje' => 'Credenciales inválidas']);
+    }
+} elseif ($uri === '/api/auth/logout' && $metodo === 'GET') {
+    // Cerrar sesión
+    unset($_SESSION['admin_logged_in']);
+    header('Location: /');
+    exit;
 } elseif ($uri === '/api/captcha' && $metodo === 'GET') {
     // Generar imagen de Captcha
     $captchaService = new \App\Infrastructure\Security\CaptchaService();
     $captchaService->generarImagen();
 } elseif ($uri === '/api/turnos' && $metodo === 'GET') {
+    // Seguridad Nivel 5: Sólo empleados pueden listar los turnos
+    if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+        http_response_code(403);
+        echo json_encode(['exito' => false, 'mensaje' => 'Acceso restringido sólo para Empleados Públicos']);
+        exit;
+    }
+
     // Obtener todos los turnos o uno por ID
     if (isset($_GET['id'])) {
         $controlador->obtenerPorId();
@@ -81,15 +103,24 @@ if ($uri === '/' && $metodo === 'GET') {
     $datos = json_decode(file_get_contents('php://input'), true) ?: $_POST;
     $accion = $datos['accion'] ?? '';
     
-    if ($accion === 'crear') {
+    if ($accion === 'crear' || empty($accion)) {
         $controlador->crear();
-    } elseif ($accion === 'eliminar') {
-        $controlador->eliminar();
-    } elseif ($accion === 'actualizar' || isset($datos['id'])) {
-        $controlador->actualizar();
     } else {
-        // Por defecto, intentar crear
-        $controlador->crear();
+        // Acciones que requieren permisos (editar, eliminar)
+        if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+            http_response_code(403);
+            echo json_encode(['exito' => false, 'mensaje' => 'Acceso restringido sólo para Empleados Públicos']);
+            exit;
+        }
+
+        if ($accion === 'eliminar') {
+            $controlador->eliminar();
+        } elseif ($accion === 'actualizar' || isset($datos['id'])) {
+            $controlador->actualizar();
+        } else {
+            // Por defecto, intentar crear
+            $controlador->crear();
+        }
     }
 } else {
     // Ruta no encontrada

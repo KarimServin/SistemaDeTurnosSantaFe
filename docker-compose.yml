@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: turnos-santafe-web
+    container_name: turnos_web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+    depends_on:
+      - db
+    networks:
+      - turnos-network
+
+  db:
+    image: mysql:8.0
+    container_name: turnos_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sistema_turnos
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Esto inyecta tu archivo SQL y crea la estructura el primer día que levanta Docker
+      - ./database.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - turnos-network
+
+networks:
+  turnos-network:
+    driver: bridge
+
+volumes:
+  db_data:
