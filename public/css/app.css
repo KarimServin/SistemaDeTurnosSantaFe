@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --sf-azul: #0a58ca; /* Santa Fe Institutional Blue/Primary */
+    --sf-celeste: #00a4e4;
+    --sf-verde: #8dc63f; 
+    --sf-gris-oscuro: #212529; /* Dark background app bar */
+    --sf-gris-medio: #999999;
+    --sf-gris-claro: #e6e6e6;
+    --sf-blanco: #ffffff;
+    --sf-negro: #1a1a1a;
+    --sf-rojo: #d32f2f; /* Error color for MDC */
+    --sf-amarillo: #f5b025;
+    --sf-naranja: #f39200; /* Santa Fe Orange */
+    --sf-azul-marino: #152243; /* Santa Fe Navy Blue */
+}
+
+/* Base Body using Flex for Sticky Footer */
+.cas-body {
+    font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* Light grey background */
+    color: var(--sf-negro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header Navbar - Dark Top App Bar */
+.cas-header {
+    background-color: var(--sf-gris-oscuro);
+    color: var(--sf-blanco);
+    padding: 10px 0;
+    box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.cas-header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cas-logo {
+    height: 40px;
+}
+
+/* Main Content Area */
+.cas-main-content {
+    flex: 1; /* Pushes footer to bottom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center like the login form */
+    padding: 40px 20px;
+}
+
+/* Material Design Card Wrapper */
+.mdc-card {
+    background: var(--sf-blanco);
+    border-radius: 4px;
+    box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2), 0px 1px 1px 0px rgba(0,0,0,0.14), 0px 1px 3px 0px rgba(0,0,0,0.12);
+    padding: 30px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 900px;
+    border: 1px solid rgba(0,0,0,.12);
+}
+
+h1 {
+    display: none; /* Hide H1 since logo takes priority, if there's visually hidden */
+}
+
+h2 {
+    color: var(--sf-negro);
+    margin-bottom: 25px;
+    margin-top: 10px;
+    font-weight: 400;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* Form Styles - Outline style MDC text-fields */
+.contenedor-formulario {
+    padding: 10px 0;
+}
+
+.fila-formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+label {
+    margin-bottom: 8px;
+    color: rgba(0, 0, 0, 0.6);
+    font-weight: 500;
+    font-size: 0.85rem;
+    background: transparent;
+    transition: color 0.2s;
+}
+
+input, select, textarea {
+    padding: 13px 15px;
+    border: 1px solid rgba(0, 0, 0, 0.38); /* Outlined MDC */
+    border-radius: 4px;
+    font-size: 1rem;
+    color: rgba(0, 0, 0, 0.87);
+    background-color: transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Roboto', sans-serif;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--sf-azul);
+    border-width: 2px;
+    padding: 12px 14px; /* Adjust padding for 2px border */
+}
+input:focus + label, select:focus + label, textarea:focus + label {
+    color: var(--sf-azul);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Material Design Buttons */
+.boton {
+    padding: 0 20px;
+    height: 42px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 500;
+    text-transform: none; /* Removed uppercase */
+    letter-spacing: 0.0892857143em;
+    transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Roboto', sans-serif;
+    box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
+    background-color: #e0e0e0;
+    color: var(--sf-negro);
+}
+.boton:not(.boton-primario, .boton-exito, .boton-peligro):hover {
+    background-color: #d5d5d5;
+}
+
+.boton-primario {
+    background-color: var(--sf-naranja);
+    color: white;
+    font-weight: 700;
+}
+.boton-primario:hover {
+    background-color: #d88100;
+    color: white;
+    box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+}
+
+.boton-peligro {
+    background-color: var(--sf-rojo);
+    color: white;
+}
+.boton-peligro:hover {
+    background-color: #b32626;
+}
+
+/* Tabs */
+.tabs-navegacion {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(0,0,0,.12);
+    padding-bottom: 20px;
+}
+.tabs-navegacion .boton {
+    height: 48px;
+    padding: 0 24px;
+}
+
+/* Datatable simulation */
+.filtros {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    background: transparent;
+    padding: 0;
+}
+.filtros input, .filtros select {
+    flex: 1;
+    min-width: 150px;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    min-width: 800px; /* Asegura que la tabla no se colapse infinitamente y obligue al scroll */
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,0,0,.12);
+    font-size: 0.875rem;
+    color: rgba(0,0,0,.87);
+}
+
+th {
+    color: rgba(0,0,0,.6);
+    font-weight: 500;
+}
+
+tr:hover {
+    background: rgba(0,0,0,.04);
+}
+
+.acciones {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* Badges */
+.estado {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.estado-pendiente { background: var(--sf-amarillo); color: #fff; }
+.estado-confirmado { background: var(--sf-verde); color: white; }
+.estado-cancelado { background: var(--sf-rojo); color: white; }
+.estado-completado { background: var(--sf-azul); color: white; }
+
+/* Alerts */
+.alerta {
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    font-weight: 400;
+    font-size: 0.875rem;
+    box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2);
+}
+.alerta-exito {
+    background-color: #edf7ed;
+    color: #1e4620;
+}
+.alerta-error {
+    background-color: #fdeded;
+    color: #5f2120;
+}
+
+.oculto { display: none; }
+
+/* Print Rules */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #mensaje, #mensaje * {
+        visibility: visible;
+    }
+    #mensaje {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+    .boton {
+        display: none !important;
+    }
+}
+
+/* Cas Footer */
+.cas-footer {
+    background-color: var(--sf-gris-oscuro);
+    color: #b0b0b0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    font-size: 0.875rem;
+    margin-top: auto;
+}
+.cas-footer img {
+    height: 40px;
+}
+.cas-footer .footer-texto p {
+    margin: 0;
+    line-height: 1.4;
+}
+.cas-footer span {
+    display: flex;
+    flex-direction: column;
+}
